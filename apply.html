@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply — THE 213</title>
+  <meta name="description" content="Who we are, and how to apply to THE 213 as a civilian or join one of our departments.">
+  <meta name="theme-color" content="#06080c">
+  <link rel="icon" href="assets/img/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/the213.css?v=21">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="./" aria-label="THE 213 home"><img class="brand-logo" src="assets/img/logo.webp" alt="THE 213" width="69" height="38"></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="apply.html" aria-current="page">Apply</a></li>
+        <li><a href="discord.html">Discord</a></li>
+        <li><a href="city.html">The city</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cover cover-tall">
+      <div class="photo"><img src="assets/img/neighborhood.webp" alt="" fetchpriority="high" style="object-position: 50% 60%"></div>
+      <div class="wrap cover-body">
+        <p class="eyebrow rise">Apply</p>
+        <h1><span class="line"><span>Who we</span></span><span class="line"><span class="accent">are.</span></span></h1>
+        <p class="lead rise">Read this first. Then apply as a civilian below, or pick a department.</p>
+        <div class="hero-actions rise">
+          <a class="btn btn-primary" href="#civilian">
+            Apply as a civilian
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#departments">Departments</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE ARE -->
+    <section class="section">
+      <div class="wrap about-us">
+        <p class="eyebrow reveal">THE 213</p>
+        <div class="about-us-text">
+          <p class="reveal">THE 213 is a serious roleplay community on FiveM. We don't play in Los Santos. We play in our own recreation of Los Angeles, built by our own team from the real city: real roads, real street names and real neighborhoods.</p>
+          <p class="reveal">Roleplay here is character-driven. You play a person, not a player: someone with a job, a past and something to lose. Scenes are taken seriously, the rules are enforced fairly and everyone gets room to tell their story.</p>
+          <p class="reveal">Join as a civilian and build a life in the city, or apply to one of our departments.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="duo reveal">
+          <div class="duo-col">
+            <p class="duo-word">Serious</p>
+            <ul>
+              <li>Immersive, character-driven roleplay</li>
+              <li>Clear rules, enforced fairly</li>
+              <li>Respect for every scene and every player</li>
+            </ul>
+          </div>
+          <div class="duo-col">
+            <p class="duo-word accent">Fun</p>
+            <ul>
+              <li>Room for every kind of story, big or small</li>
+              <li>A welcoming community, in and out of the city</li>
+              <li>A world that keeps getting bigger</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIVILIAN APPLICATION -->
+    <section class="section" id="civilian">
+      <div class="wrap app">
+        <aside class="app-aside">
+          <p class="eyebrow reveal">Civilian</p>
+          <h2 class="reveal">Apply as a<br>civilian.</h2>
+          <p class="lead reveal">Tell us about yourself and the character you want to play. Read the <a href="rules.html">rules</a> before you start.</p>
+          <ol class="app-steps reveal">
+            <li><span>01</span>Send your application</li>
+            <li><span>02</span>Staff review it</li>
+            <li><span>03</span>We get back to you on Discord</li>
+          </ol>
+        </aside>
+
+        <form class="app-form reveal" id="civilian-form" novalidate>
+          <fieldset>
+            <legend>About you</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>Discord username</span><small class="field-note">You need to be in our Discord. The bot messages you with the result.</small>
+                <input name="discord" type="text" autocomplete="off" maxlength="40" placeholder="e.g. marcus.reed" required>
+              </label>
+              <label class="field field-sm">
+                <span>Age</span>
+                <input name="age" type="number" inputmode="numeric" min="1" max="99" required>
+              </label>
+            </div>
+            <label class="field">
+              <span>Roleplay experience</span>
+              <textarea name="experience" rows="3" maxlength="1000" placeholder="Servers you've played on, how long, what you played. None is fine too." required></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your character</legend>
+            <label class="field">
+              <span>Character name</span>
+              <input name="character" type="text" autocomplete="off" maxlength="60" required>
+            </label>
+            <label class="field">
+              <span>Backstory</span>
+              <textarea name="backstory" rows="6" minlength="300" maxlength="3000" placeholder="Who are they, where do they come from and what do they want in Los Angeles?" required></textarea>
+              <small class="field-count" data-count-for="backstory">0 / 300 characters minimum</small>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>The rules</legend>
+            <label class="field">
+              <span>In your own words, what is metagaming?</span>
+              <textarea name="metagaming" rows="3" maxlength="1000" required></textarea>
+            </label>
+            <label class="field">
+              <span>Someone points a gun at your character and tells you to hand over your car. What do you do?</span>
+              <textarea name="value_life" rows="3" maxlength="1000" required></textarea>
+            </label>
+            <label class="check">
+              <input name="rules" type="checkbox" required>
+              <span>I've read and will follow the <a href="rules.html">rules</a>.</span>
+            </label>
+          </fieldset>
+
+          <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn-primary" type="submit">
+              Send application
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="app-msg" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- DEPARTMENTS: set data-open="true" on a card once that department is taking applications -->
+    <section class="section" id="departments">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal">Departments</p>
+            <h2 class="reveal">Or join a<br>department.</h2>
+          </div>
+          <p class="lead reveal">Each department has its own site and its own application. Pick one that's open.</p>
+        </div>
+        <div class="depts reveal">
+          <a class="dept dept-lapd-card" href="https://lapd.the213.org" data-open="true">
+            <div class="dept-top"><span class="dept-num">01</span><span class="dept-status"></span></div>
+            <div>
+              <div class="dept-abbr">LAPD</div>
+              <p class="dept-name">Los Angeles Police Department</p>
+              <p class="dept-desc">Patrol, investigations and specialized units across the City of Los Angeles.</p>
+              <div class="dept-foot"><span class="dept-url">lapd.the213.org</span><svg class="dept-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            </div>
+          </a>
+          <a class="dept dept-lasd-card" href="https://lasd.the213.org" data-open="false">
+            <div class="dept-top"><span class="dept-num">02</span><span class="dept-status"></span></div>
+            <div>
+              <div class="dept-abbr">LASD</div>
+              <p class="dept-name">Los Angeles County Sheriff's Department</p>
+              <p class="dept-desc">Unincorporated county areas and contract cities.</p>
+              <div class="dept-foot"><span class="dept-url">lasd.the213.org</span><svg class="dept-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            </div>
+          </a>
+          <a class="dept dept-chp-card" href="https://chp.the213.org" data-open="false">
+            <div class="dept-top"><span class="dept-num">03</span><span class="dept-status"></span></div>
+            <div>
+              <div class="dept-abbr">CHP</div>
+              <p class="dept-name">California Highway Patrol</p>
+              <p class="dept-desc">Freeway patrol and traffic enforcement.</p>
+              <div class="dept-foot"><span class="dept-url">chp.the213.org</span><svg class="dept-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            </div>
+          </a>
+          <a class="dept dept-lafd-card" href="https://lafd.the213.org" data-open="false">
+            <div class="dept-top"><span class="dept-num">04</span><span class="dept-status"></span></div>
+            <div>
+              <div class="dept-abbr">LAFD</div>
+              <p class="dept-name">Los Angeles Fire Department</p>
+              <p class="dept-desc">Fire suppression, rescue and emergency medical services.</p>
+              <div class="dept-foot"><span class="dept-url">lafd.the213.org</span><svg class="dept-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./" aria-label="THE 213 home"><img class="brand-logo" src="assets/img/logo.webp" alt="THE 213" width="102" height="56"></a>
+          <p>A Los Angeles roleplay community.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="city.html">The city</a></li>
+            <li><a href="staff.html">Staff</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Getting started</h4>
+          <ul>
+            <li><a href="apply.html">Apply</a></li>
+            <li><a href="rules.html">Rules</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="discord.html">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>THE 213 is a fictional roleplay community and is not affiliated with, endorsed by, or connected to the City of Los Angeles or any real government agency.</p>
+        <p>&copy; <span data-year>2026</span> THE 213</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/apply.js?v=21"></script>
+  <script src="assets/js/site.js?v=21"></script>
+</body>
+</html>

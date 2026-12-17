@@ -1,0 +1,42 @@
+/* ==========================================================================
+   THE 213 — home page: one full-screen hero with a crossfading slideshow.
+   ========================================================================== */
+
+.hero { min-height: 100vh; min-height: 100svh; }
+.hero-body { padding-top: 160px; padding-bottom: clamp(36px, 6vh, 64px); }
+
+/* slideshow */
+.slides img {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  animation: none;
+}
+.slides img.is-on { opacity: 1; animation: slow-zoom 9s linear both; }
+@keyframes slow-zoom { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+
+/* the gradient sits on top of every slide */
+.hero .slides::after { z-index: 1; }
+
+/* bottom row: slide bars + tag */
+.hero-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-top: 26px; padding-bottom: 34px;
+  border-top: 1px solid var(--line-2);
+}
+.slide-bars { display: flex; gap: 8px; }
+.slide-bars i { position: relative; width: 54px; height: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+.slide-bars i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.slide-bars i.is-on::after { animation: bar 6.5s linear both; }
+@keyframes bar { to { transform: scaleX(1); } }
+.slide-tag { margin: 0; font: 500 11px/1 var(--font); letter-spacing: .26em; text-transform: uppercase; color: var(--text-dim); }
+
+@media (max-width: 560px) {
+  .slide-bars i { width: 30px; }
+  .slide-tag { letter-spacing: .18em; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides img.is-on { animation: none; }
+  .slide-bars { display: none; }
+}
