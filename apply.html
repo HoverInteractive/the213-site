@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/the213.css?v=21">
+  <link rel="stylesheet" href="assets/css/the213.css?v=22">
 </head>
 <body>
 
@@ -93,19 +93,19 @@
           </ol>
         </aside>
 
-        <form class="app-form reveal" id="civilian-form" novalidate>
+        <div class="app-form app-gate reveal" id="civilian-gate">
+          <p class="app-gate-text" role="status">Loading…</p>
+          <a class="btn btn-primary" data-login hidden>Log in with Discord</a>
+        </div>
+
+        <form class="app-form" id="civilian-form" novalidate hidden>
+          <p class="app-who"><img alt="" width="36" height="36" hidden><span>Logged in as <b></b></span><a data-login>Not you?</a></p>
           <fieldset>
             <legend>About you</legend>
-            <div class="field-row">
-              <label class="field">
-                <span>Discord username</span><small class="field-note">You need to be in our Discord. The bot messages you with the result.</small>
-                <input name="discord" type="text" autocomplete="off" maxlength="40" placeholder="e.g. marcus.reed" required>
-              </label>
-              <label class="field field-sm">
-                <span>Age</span>
-                <input name="age" type="number" inputmode="numeric" min="1" max="99" required>
-              </label>
-            </div>
+            <label class="field">
+              <span>Age</span>
+              <input name="age" type="number" inputmode="numeric" min="1" max="99" required>
+            </label>
             <label class="field">
               <span>Roleplay experience</span>
               <textarea name="experience" rows="3" maxlength="1000" placeholder="Servers you've played on, how long, what you played. None is fine too." required></textarea>
@@ -231,7 +231,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/apply.js?v=21"></script>
+  <script src="assets/js/apply.js?v=22"></script>
   <script src="assets/js/site.js?v=21"></script>
 </body>
 </html>

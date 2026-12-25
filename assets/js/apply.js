@@ -7,7 +7,8 @@ const APPLY_ENDPOINT = location.hostname === "localhost" || location.hostname ==
   : "https://apply.the213.org/apply";
 
 const ERRORS = {
-  not_in_server: "We couldn't find that Discord username in our server. Join the Discord first, check the spelling (your username, not your display name) and send it again.",
+  login: "Your login expired. Copy your answers, reload the page and log in again.",
+  not_in_server: "You're not in our Discord anymore. Join it again first.",
   pending: "You already have an application waiting for review. You'll hear back on Discord.",
   already_accepted: "You've already been accepted. See you in the city.",
   rate_limited: "Too many attempts. Try again in an hour.",
@@ -46,6 +47,39 @@ document.querySelectorAll(".dept[data-open]").forEach((card) => {
     update();
   });
 
+  // The form only shows up after logging in with Discord.
+  (async () => {
+    const box = document.getElementById("civilian-gate");
+    const login = box.querySelector("[data-login]");
+    const gate = (text, label) => {
+      box.querySelector(".app-gate-text").textContent = text;
+      login.hidden = !label;
+      login.textContent = label || "";
+    };
+    document.querySelectorAll("[data-login]").forEach((a) => (a.href = `${APPLY_ENDPOINT}/login?to=civilian`));
+
+    let res, me;
+    try {
+      res = await fetch(`${APPLY_ENDPOINT}/me`, { credentials: "include" });
+      me = await res.json();
+    } catch {
+      return gate("Couldn't reach our server. Try again in a few minutes.");
+    }
+    if (res.status === 401) {
+      return gate(new URLSearchParams(location.search).get("login")
+        ? "The Discord login didn't work. Try again."
+        : "Log in with Discord to fill in the application. You need to be in our Discord, because the bot messages you there with the result.", "Log in with Discord");
+    }
+    if (!res.ok) return gate("Something went wrong on our side. Try again in a few minutes.");
+    if (!me.member) return gate(`You're logged in as ${me.name}, but that account isn't in our Discord. Join it first, then reload this page.`, "Use another account");
+
+    const img = form.querySelector(".app-who img");
+    if (me.avatar) { img.src = me.avatar; img.hidden = false; }
+    form.querySelector(".app-who b").textContent = me.name;
+    box.hidden = true;
+    form.hidden = false;
+  })();
+
   const say = (text, kind) => {
     msg.textContent = text;
     msg.dataset.kind = kind || "";
@@ -68,6 +102,7 @@ document.querySelectorAll(".dept[data-open]").forEach((card) => {
     try {
       const res = await fetch(APPLY_ENDPOINT, {
         method: "POST",
+        credentials: "include", // the Discord login
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
@@ -75,7 +110,6 @@ document.querySelectorAll(".dept[data-open]").forEach((card) => {
       if (!res.ok) {
         btn.disabled = false;
         say(ERRORS[out.error] || "Something went wrong sending your application. Try again later.", "error");
-        if (out.error === "not_in_server") form.elements.discord.focus();
         return;
       }
       form.classList.add("is-sent");

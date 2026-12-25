@@ -479,12 +479,18 @@ h1 .line:nth-child(2) > span { animation-delay: .36s; }
 .app-steps span { flex: none; width: 26px; color: var(--accent); font-size: 12px; letter-spacing: .16em; padding-top: 4px; font-variant-numeric: tabular-nums; }
 
 .app-form { background: var(--surface); border: 1px solid var(--line); padding: clamp(26px, 3.5vw, 52px); }
+.app-form[hidden], .app-form [hidden] { display: none; }
+.app-gate-text { margin: 0; color: var(--text-dim); }
+.app-gate-text:has(+ .btn:not([hidden])) { margin-bottom: 26px; }
+.app-who { display: flex; align-items: center; gap: 12px; margin: 0 0 36px; font-size: 15px; color: var(--text-dim); }
+.app-who img { border-radius: 50%; }
+.app-who b { color: var(--text); font-weight: 600; }
+.app-who a { margin-left: auto; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .app-form fieldset { border: 0; margin: 0 0 40px; padding: 0; min-width: 0; }
 .app-form legend {
   display: block; width: 100%; padding: 0 0 14px; margin-bottom: 24px; border-bottom: 1px solid var(--line);
   font: 500 11px/1 var(--font); letter-spacing: .24em; text-transform: uppercase; color: var(--text-faint);
 }
-.field-row { display: grid; grid-template-columns: 1fr 120px; gap: 16px; }
 .field { display: block; margin-bottom: 22px; }
 .field > span { display: block; margin-bottom: 10px; font-size: 14.5px; font-weight: 500; color: var(--text); }
 .field input, .field textarea {
@@ -497,7 +503,6 @@ h1 .line:nth-child(2) > span { animation-delay: .36s; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
 .field input[type=number] { -moz-appearance: textfield; }
 .field input::-webkit-inner-spin-button, .field input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.field-note { display: block; margin: -4px 0 10px; font-size: 13px; color: var(--text-faint); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .field-count { display: block; margin-top: 8px; font-size: 12.5px; color: var(--text-faint); }
 .field-count.is-ok { color: #7fb38f; }
@@ -575,7 +580,6 @@ h1 .line:nth-child(2) > span { animation-delay: .36s; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
   .hero-actions .btn { width: 100%; }
-  .field-row { grid-template-columns: 1fr; gap: 0; }
   .app-submit .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
