@@ -344,6 +344,7 @@ ol.process { margin: 0; padding: 0; }
 .rules > li::before { content: "§ " counter(rule, decimal-leading-zero); font: 500 13px/1.6 var(--font); letter-spacing: .12em; color: var(--accent); }
 .rules h3 { font-size: 21px; margin-bottom: 10px; }
 .rules p { margin: 0; color: var(--text-dim); max-width: 62ch; }
+.rules p + p { margin-top: 14px; }
 
 .staff-group + .staff-group { margin-top: 110px; }
 .staff-group .section-head { margin-bottom: 40px; }
