@@ -85,7 +85,7 @@
         <aside class="app-aside">
           <p class="eyebrow reveal">Civilian</p>
           <h2 class="reveal">Apply as a<br>civilian.</h2>
-          <p class="lead reveal">Tell us about yourself and the character you want to play. Read the <a href="rules.html">rules</a> before you start.</p>
+          <p class="lead reveal">We'd like to get to know you a little before you join. There are no right answers, just write it the way you'd tell it.</p>
           <ol class="app-steps reveal">
             <li><span>01</span>Send your application</li>
             <li><span>02</span>Staff review it</li>
@@ -103,25 +103,45 @@
           <fieldset>
             <legend>About you</legend>
             <label class="field">
-              <span>Age</span>
+              <span>How old are you?</span>
               <input name="age" type="number" inputmode="numeric" min="1" max="99" required>
             </label>
             <label class="field">
-              <span>Roleplay experience</span>
-              <textarea name="experience" rows="3" maxlength="1000" placeholder="Servers you've played on, how long, what you played. None is fine too." required></textarea>
+              <span>Have you roleplayed before? Where, and what did you play?</span>
+              <textarea name="experience" rows="3" maxlength="500" required></textarea>
+            </label>
+            <label class="field">
+              <span>How did you find us, and what made you want to join?</span>
+              <textarea name="found" rows="3" maxlength="400" required></textarea>
+            </label>
+            <label class="field">
+              <span>What do you want to do here?</span>
+              <textarea name="goals" rows="4" maxlength="500" required></textarea>
+            </label>
+            <label class="field">
+              <span>Tell us about a scene you still think about. If you're new, what's one you'd love to play?</span>
+              <textarea name="scene" rows="5" maxlength="600" required></textarea>
+            </label>
+            <label class="field">
+              <span>What do you like doing in the city when nothing big is going on?</span>
+              <textarea name="quiet" rows="3" maxlength="500" required></textarea>
+            </label>
+            <label class="field">
+              <span>When do you think a shooting makes sense in a story, and when doesn't it?</span>
+              <textarea name="shooting" rows="3" maxlength="500" required></textarea>
             </label>
           </fieldset>
 
           <fieldset>
             <legend>Your character</legend>
             <label class="field">
-              <span>Character name</span>
+              <span>What's your character's name?</span>
               <input name="character" type="text" autocomplete="off" maxlength="60" required>
             </label>
             <label class="field">
-              <span>Backstory</span>
-              <textarea name="backstory" rows="6" minlength="300" maxlength="3000" placeholder="Who are they, where do they come from and what do they want in Los Angeles?" required></textarea>
-              <small class="field-count" data-count-for="backstory">0 / 300 characters minimum</small>
+              <span>Who are they? Tell us a bit about their life.</span>
+              <textarea name="backstory" rows="6" minlength="150" maxlength="1000" required></textarea>
+              <small class="field-count" data-count-for="backstory">0 / 150 characters minimum</small>
             </label>
           </fieldset>
 
